@@ -67,11 +67,18 @@ h1,h2,h3{font-family:var(--disp);font-weight:500;letter-spacing:-.015em;line-hei
 .task p{margin:2px 0 8px;font-size:14px;color:var(--muted)}
 .pts{font-size:12px;font-weight:700;color:var(--or)}
 /* swipe */
-.deck{position:relative;height:430px;margin-top:8px}
+.deck{position:relative;height:480px;margin-top:8px}
+.why{background:var(--or);color:var(--wine);border-radius:12px;padding:8px 12px;font-size:13px;font-weight:600;margin-bottom:10px}
+.qr{background:var(--white);border-radius:24px;padding:18px;width:220px;margin:18px auto;box-shadow:0 8px 24px rgba(61,13,29,.12)}.qr svg{display:block;width:100%}
+.mb{display:grid;gap:8px;background:var(--white);border-radius:18px;padding:14px;margin:10px 0}
+.mb .row>*{flex:1 1 130px}
+.mb select,.mb input,.mb textarea,.evs select{font:inherit;font-size:16px;border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--cream);color:var(--wine);width:100%;min-height:44px}
+.mb textarea{min-height:64px;resize:vertical}
+.mb label{font-size:12px;font-weight:700;color:var(--muted);display:grid;gap:4px}
 .prof{position:absolute;inset:0;border-radius:24px;background:var(--white);padding:20px;display:flex;flex-direction:column;touch-action:pan-y;user-select:none;box-shadow:0 8px 24px rgba(61,13,29,.12);transition:transform .3s}
 .prof.drag{transition:none}
-.prof .av{height:150px;border-radius:16px;display:grid;place-items:center;margin-bottom:14px}
-.prof .av svg{width:90px;height:90px}
+.prof .av{height:110px;border-radius:16px;display:grid;place-items:center;margin-bottom:14px}
+.prof .av svg{width:76px;height:76px}
 .prof h3{font-size:24px}
 .tag{display:inline-block;font-size:12px;font-weight:700;border-radius:999px;padding:3px 10px;background:var(--lilac);margin:6px 4px 0 0}
 .kv{font-size:14px;margin:8px 0 0}.kv b{display:block;font-size:12px;color:var(--muted)}
@@ -143,6 +150,7 @@ h1,h2,h3{font-family:var(--disp);font-weight:500;letter-spacing:-.015em;line-hei
   </div>
   <div class="views" role="group" aria-label="Side panel">
     <button data-v="host" aria-pressed="true">Host big screen</button>
+    <button data-v="team" aria-pressed="false">Event setup</button>
     <button data-v="bi" aria-pressed="false">Minc insights</button>
     <button data-v="about" aria-pressed="false">How to test</button>
   </div>
@@ -152,7 +160,7 @@ h1,h2,h3{font-family:var(--disp);font-weight:500;letter-spacing:-.015em;line-hei
   <div>
     <div class="phone">
       <div class="scr" id="scr">
-        <div class="sb"><span id="clock">18:42</span><span>Minc Capital Night</span></div>
+        <div class="sb"><span id="clock">18:42</span><span id="evName">Minc Capital Night</span></div>
         <div class="body" id="body"></div>
         <nav class="tabs" id="tabs" hidden></nav>
         <div class="scrim" id="scrim"></div>
@@ -182,6 +190,20 @@ h1,h2,h3{font-family:var(--disp);font-weight:500;letter-spacing:-.015em;line-hei
       </div>
     </div>
 
+    <div class="panel" id="p-team" hidden>
+      <p class="eyebrow">Event setup · for the Minc team, before the event</p>
+      <h2 style="font-size:clamp(26px,3vw,36px)">Write the missions, pick the focus</h2>
+      <p class="small" style="max-width:62ch">Guests get the first mission that fits their role and need. Use {sector}, {investors} and {corporates} and the app fills them in. Changes show on the phone straight away.</p>
+      <div class="grid2" style="align-items:start">
+        <div class="card evs"><label class="small" for="evSel"><b style="color:var(--wine)">Which event is this?</b></label>
+          <select id="evSel" style="margin-top:6px"></select>
+          <p class="small" id="evFocus" style="margin:10px 0 0"></p></div>
+        <div class="card" style="text-align:center"><p class="eyebrow">Door QR code · print it for the entrance and tables</p><div class="qr" style="margin:8px auto;width:150px;padding:10px;box-shadow:none" id="doorQr"></div><p class="small" style="margin:0">Scanning opens the app in the browser and checks the guest in.</p></div>
+      </div>
+      <div id="mbList"></div>
+      <button class="btn w" id="addM">Add a mission</button>
+    </div>
+
     <div class="panel" id="p-bi" hidden>
       <p class="eyebrow">Minc insights · Capital Night, sample data</p>
       <h2 style="font-size:clamp(26px,3vw,36px)">Founders came for capital, but investors were outnumbered 5 to 1</h2>
@@ -206,10 +228,11 @@ h1,h2,h3{font-family:var(--disp);font-weight:500;letter-spacing:-.015em;line-hei
       <p class="eyebrow">How to test</p>
       <h2 style="font-size:clamp(26px,3vw,36px)">A five-minute walk through the evening</h2>
       <ol style="padding-left:20px;max-width:62ch">
-        <li>Join as a guest on the phone. Pick a role and what you need; the app gives you an anonymous handle.</li>
+        <li>Scan the door QR code on the phone to check in, then pick a role and what you need. The app gives you an anonymous handle.</li>
         <li>On <b>Now</b>, watch the live count of investors, founders and corporates tick up as people arrive.</li>
+        <li>Open <b>Event setup</b>, switch between Capital Night and Customer Night, and edit a mission. Watch the phone change.</li>
         <li>Open <b>Missions</b> for your personal task and the secret tasks. Mark some as done to climb the connection race.</li>
-        <li>Swipe on <b>Match</b>. Some people have already liked you, so you will get matches.</li>
+        <li>Swipe on <b>Match</b>. People are ordered by what you need and what the event is about, and each card says why. Pick Customers as a founder to see buyers first.</li>
         <li>Switch to the host view and launch a poll. Answer it on the phone and watch the big screen.</li>
         <li>In <b>Me</b>, choose to share your identity. Check <b>Minc insights</b> to see what that unlocks for the data team.</li>
         <li>Try <b>Alumni</b> for the all-year community, scouts and buddies.</li>
@@ -240,11 +263,12 @@ const ANIM=['Otter','Lynx','Heron','Fox','Badger','Puffin','Moose','Hare'];const
 const PEOPLE=[
  {h:'Lilac Heron',r:'Investor',s:'Climate',st:'Pre-seed & seed',look:'Climate founders with first paying pilots',off:'Tickets of €100–400k, intros to Nordic LPs',likes:1,c:'#f7e8ff'},
  {h:'Swift Lynx',r:'Founder',s:'Fintech',st:'Pre-seed',look:'An angel who knows payments',off:'Beta access, open to advisors',likes:1,c:'#ffe1cf'},
- {h:'Quiet Moose',r:'Corporate',s:'Retail',st:'Innovation lead',look:'Startups to pilot in 40 stores this spring',off:'Paid pilots, a test budget',likes:0,c:'#e8f1e4'},
+ {h:'Quiet Moose',r:'Corporate',s:'Retail',st:'Innovation lead',look:'Startups to pilot in 40 stores this spring',off:'Paid pilots, a test budget',likes:1,c:'#e8f1e4'},
  {h:'Bright Puffin',r:'Investor',s:'B2B SaaS',st:'Seed',look:'B2B teams with €10k+ MRR',off:'Lead or follow, fast decisions',likes:1,c:'#f7e8ff'},
  {h:'Brave Fox',r:'Alumni',s:'Games',st:'Exited 2023',look:'First-time founders to buddy with',off:'Two hours a month, honest feedback',likes:1,c:'#ffe1cf'},
  {h:'Bold Badger',r:'Founder',s:'Health',st:'Seed',look:'A CTO co-founder',off:'Equity, a clinical partner on board',likes:0,c:'#e8f1e4'},
- {h:'Orange Hare',r:'Corporate',s:'Fintech',st:'Bank, venture arm',look:'Open-banking startups',off:'Sandbox access, procurement fast-track',likes:1,c:'#f7e8ff'}
+ {h:'Orange Hare',r:'Corporate',s:'Fintech',st:'Bank, venture arm',look:'Open-banking startups',off:'Sandbox access, procurement fast-track',likes:1,c:'#f7e8ff'},
+ {h:'Calm Otter',r:'Corporate',s:'Health',st:'Hospital procurement',look:'Health startups ready for a paid pilot',off:'Clinical test sites, a pilot budget',likes:1,c:'#e8f1e4'}
 ];
 const SECRET=[
  {i:'★',t:'Jump on stage',d:'Grab the mic for 30 seconds and share one challenge you are stuck on.',p:50},
@@ -258,29 +282,59 @@ const QS=[
  {q:'What is your biggest blocker right now?',o:['Capital','Customers','Team','Focus']},
  {q:'Who do you want to meet in round two?',o:['Investors','Corporates','Other founders','Alumni']}
 ];
+const EVENTS={cap:{n:'Capital Night',f:'Investor',room:{inv:9,fou:47,cor:6,alu:11},d:'Investors get a boost in matching.'},cust:{n:'Customer Night',f:'Corporate',room:{inv:4,fou:41,cor:18,alu:9},d:'Corporate buyers get a boost in matching.'},open:{n:'Open House',f:null,room:{inv:5,fou:38,cor:7,alu:20},d:'No boost: matching follows each guest\'s need.'}};
+const M=(r,n,t,d)=>({r,n,t,d});
+const DEFM={
+ cap:[M('Founder','Capital','Sit next to a {sector} investor at the next talk','{investors} investors are here. Two invest in {sector} at your stage. One sits in row 3 with a green scarf.'),
+  M('Founder','Customers','Pitch a corporate in under two minutes','{corporates} corporates are here. The retail innovation lead at the coffee bar has a pilot budget.'),
+  M('Investor','Any','Meet 2 {sector} founders raising now','Five {sector} founders tonight are raising. Ask them what their last customer said.'),
+  M('Corporate','Any','Find a startup you could pilot this quarter','Three founders are looking for {sector} pilots. Look for lilac badges and ask what a first test would cost.'),
+  M('Alumni','Any','Scout one founder worth backing','Talk to two first-time founders and flag the strongest one to the Minc team.'),
+  M('Any','Any','Ask a host for one intro','Tell anyone in an orange lanyard what you need. They will introduce you to the right person.')],
+ cust:[M('Founder','Customers','Book a pilot talk with a buyer','{corporates} corporate buyers are here. Two buy in {sector}. Ask what a first paid test would look like.'),
+  M('Founder','Capital','Ask an investor what traction they want to see','{investors} investors are here tonight. Find out which customer proof would get you a meeting.'),
+  M('Corporate','Any','Meet 3 founders who could solve one problem for you','Write your problem on the wall, then find three {sector} founders who say they can fix it.'),
+  M('Investor','Any','Spot founders with paying pilots','Ask the corporates which startups they are already testing.'),
+  M('Any','Any','Ask a host for one intro','Tell anyone in an orange lanyard what you need. They will introduce you to the right person.')],
+ open:[M('Founder','Any','Talk to three people you have never met','Ask each one what they are stuck on. Write down one name to follow up with.'),
+  M('Any','Any','Ask a host for one intro','Tell anyone in an orange lanyard what you need. They will introduce you to the right person.')]};
+let T;try{T=JSON.parse(localStorage.getItem('mincTeam'))}catch(e){}
+if(!T||!T.missions)T={ev:'cap',missions:JSON.parse(JSON.stringify(DEFM))};
+const saveT=()=>{try{localStorage.setItem('mincTeam',JSON.stringify(T))}catch(e){}};
+const EV=()=>EVENTS[T.ev];
 const fresh=()=>({step:0,role:null,need:null,stage:null,sector:null,handle:ADJ[Math.floor(Math.random()*6)]+' '+ANIM[Math.floor(Math.random()*8)],tab:'now',done:[],idx:0,matches:[],shared:false,scout:false,vote:null,pts:0,met:0});
-let S;try{S=JSON.parse(localStorage.getItem('mincEvt'))}catch(e){}
+let S;try{S=JSON.parse(localStorage.getItem('mincEvt2'))}catch(e){}
 if(!S||typeof S!=='object')S=fresh();
-const save=()=>{try{localStorage.setItem('mincEvt',JSON.stringify(S))}catch(e){}};
-const room={inv:9,fou:47,cor:6,alu:11};
+const save=()=>{try{localStorage.setItem('mincEvt2',JSON.stringify(S))}catch(e){}};
+const room={...EVENTS[T.ev].room};
 let poll={qi:0,open:false,votes:[0,0,0,0]};
 const body=$('#body'),tabs=$('#tabs');
 
 function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove('on'),2600)}
 function chips(name,list,val){return `<div class="chips">${list.map(x=>`<button class="chip" data-k="${name}" data-val="${esc(x)}" aria-pressed="${x===val}">${esc(x)}</button>`).join('')}</div>`}
 function mission(){
- const sec=S.sector||'your sector',n=S.need;
- if(S.role==='Investor')return {t:`Meet 2 ${sec} founders raising now`,d:`Five ${sec} founders tonight are raising. Two of them sit by the window. Ask them what their last customer said.`};
- if(S.role==='Corporate')return {t:'Find a startup you could pilot this quarter',d:`Three founders tonight are looking for ${sec} pilots. Look for the lilac badges and ask what a first test would cost.`};
- if(n==='Capital')return {t:`Sit next to a ${sec} investor at the next talk`,d:`${room.inv} investors are here. Two invest in ${sec} at your stage. One wears a green scarf and sits in row 3.`};
- if(n==='Customers')return {t:'Pitch a corporate in under two minutes',d:`${room.cor} corporates are here. The retail innovation lead is at the coffee bar and has a pilot budget.`};
- if(n==='Give back as scout')return {t:'Scout one founder worth backing',d:'Talk to two first-time founders and flag the strongest one to the Minc team.'};
- return {t:`Find someone who can help with ${String(n||'your goal').toLowerCase()}`,d:'Ask a host in an orange lanyard to introduce you, or swipe on Match to find them.'};
+ const L=T.missions[T.ev]||[];
+ const m=L.find(x=>x.r===S.role&&x.n===S.need)||L.find(x=>x.r===S.role&&x.n==='Any')||L.find(x=>x.r==='Any'&&(x.n===S.need||x.n==='Any'))||{t:'Ask a host for one intro',d:'Tell anyone in an orange lanyard what you need.'};
+ const f=x=>String(x||'').replace(/\{sector\}/g,S.sector||'your sector').replace(/\{investors\}/g,room.inv).replace(/\{corporates\}/g,room.cor);
+ return {t:f(m.t),d:f(m.d)};
 }
+function score(p){let s=0;const n=S.need,r=S.role;
+ if(r==='Founder'||r==='Alumni'){if(n==='Capital'&&p.r==='Investor')s+=3;if(n==='Customers'&&p.r==='Corporate')s+=3;if(['Co-founder','Talent','Feedback','Find a buddy'].includes(n)&&(p.r==='Founder'||p.r==='Alumni'))s+=2}
+ if((r==='Investor'||r==='Corporate')&&p.r==='Founder')s+=3;
+ if(EV().f&&p.r===EV().f)s+=1.5;if(p.s===S.sector)s+=1;return s}
+function deck(){return PEOPLE.map((p,i)=>i).sort((a,b)=>score(PEOPLE[b])-score(PEOPLE[a]))}
+function why(p){const n=S.need,r=S.role;
+ if(n==='Capital'&&p.r==='Investor')return `You need capital. They invest in ${p.s}, ${p.st.toLowerCase()}.`;
+ if(n==='Customers'&&p.r==='Corporate')return `You need customers. They are a buyer: ${p.look.toLowerCase()}.`;
+ if(r==='Investor'&&p.r==='Founder')return `A ${p.s} founder at ${p.st.toLowerCase()}, raising soon.`;
+ if(r==='Corporate'&&p.r==='Founder')return `A ${p.s} startup you could pilot.`;
+ if(EV().f&&p.r===EV().f)return `Tonight is ${EV().n}, so ${p.r.toLowerCase()}s come first.`;
+ if(p.s===S.sector)return `Same sector as you: ${p.s}.`;
+ return 'Here tonight, with something you are looking for.'}
 function liveHTML(){return `<div class="live"><div><b id="cI">${room.inv}</b><span>Investors</span></div><div><b id="cF">${room.fou}</b><span>Founders</span></div><div><b id="cC">${room.cor}</b><span>Corporates</span></div></div>`}
 
 function render(){
- if(S.step<2){tabs.hidden=true;return onboard()}
+ if(S.step<3){tabs.hidden=true;return onboard()}
  tabs.hidden=false;
  const t=[['now','Now'],['mis','Missions'],['match','Match'],['alu','Alumni'],['me','Me']];
  tabs.innerHTML=t.map(([k,l])=>`<button data-tab="${k}" ${S.tab===k?'aria-current="page"':''}>${ICON[k]}${l}${k==='match'&&S.matches.length?`<span class="dot">${S.matches.length}</span>`:''}</button>`).join('');
@@ -288,13 +342,22 @@ function render(){
 }
 function onboard(){
  if(S.step===0){body.innerHTML=`
+  <div style="padding:26px 4px 0;text-align:center">
+   <p class="eyebrow">Welcome to Minc</p>
+   <h2 style="font-size:32px">Scan the QR code at the door</h2>
+   <p class="small">No download needed. The code opens this app in your browser and checks you in to ${esc(EV().n)}.</p>
+   <div class="qr">${qr()}</div>
+   <button class="btn full" data-go="1">Simulate scanning the code</button>
+   <p class="small">The same code sits on every table, for late arrivals.</p>
+  </div>`;return}
+ if(S.step===1){body.innerHTML=`
   <div style="padding:30px 4px 0">
-   <p class="eyebrow">Tonight at Minc, Malmö</p>
-   <h2 style="font-size:40px">Capital Night</h2>
+   <p class="eyebrow">Checked in · tonight at Minc, Malmö</p>
+   <h2 style="font-size:40px">${esc(EV().n)}</h2>
    <p>Meet the people who can help you get customers and capital. Answer four quick questions and we will point you to the right people.</p>
    <div class="card dark"><p class="eyebrow"><span class="pulse"></span>In the room right now</p>${liveHTML()}</div>
    <div class="card lil"><b>You start anonymous.</b><p class="small" style="margin:4px 0 0;color:var(--wine)">No name, no email. You choose later if you want to share who you are.</p></div>
-   <button class="btn full" data-go="1">Join as a guest</button>
+   <button class="btn full" data-go="2">Join as a guest</button>
   </div>`;return}
  const ok=S.role&&S.need&&S.stage&&S.sector;
  body.innerHTML=`
@@ -305,7 +368,7 @@ function onboard(){
    ${S.role?`<p class="small" style="margin-top:12px"><b style="color:var(--wine)">What would help you most tonight?</b></p>${chips('need',NEEDS[S.role],S.need)}`:''}
    <p class="small" style="margin-top:12px"><b style="color:var(--wine)">Stage</b></p>${chips('stage',STAGES,S.stage)}
    <p class="small" style="margin-top:12px"><b style="color:var(--wine)">Sector</b></p>${chips('sector',SECTORS,S.sector)}
-   <button class="btn full" data-go="2" ${ok?'':'disabled style="opacity:.45"'}>Get my missions</button>
+   <button class="btn full" data-go="3" ${ok?'':'disabled style="opacity:.45"'}>Get my missions</button>
   </div>`;
 }
 function now(){
@@ -313,7 +376,7 @@ function now(){
  body.innerHTML=`
   <p class="eyebrow" style="margin-top:8px">Hi, ${esc(S.handle)}</p>
   <h2 style="font-size:28px">Here is who is in the room</h2>
-  <div class="card dark"><p class="eyebrow"><span class="pulse"></span>Live, anonymous count</p>${liveHTML()}<p class="small" style="color:var(--onwine);margin:10px 0 0">Plus <b id="cA">${room.alu}</b> alumni. 2 investors match your profile.</p></div>
+  <div class="card dark"><p class="eyebrow"><span class="pulse"></span>Live, anonymous count</p>${liveHTML()}<p class="small" style="color:var(--onwine);margin:10px 0 0">Plus <b id="cA">${room.alu}</b> alumni. ${S.need==='Customers'?'3 corporate buyers':S.need==='Capital'?'2 investors':'4 people'} match what you need.</p></div>
   <div class="card or"><p class="eyebrow" style="color:var(--wine)">Your mission</p><h3 style="font-size:22px">${esc(m.t)}</h3><p style="margin:6px 0 12px;font-size:14px">${esc(m.d)}</p><button class="btn w" data-done="main">${S.done.includes('main')?'Done ✓':'I did it'}</button></div>
   ${poll.open&&S.vote===null?`<div class="card lil"><p class="eyebrow"><span class="pulse"></span>Live poll</p><b>${esc(QS[poll.qi].q)}</b><br><button class="btn w" style="margin-top:10px" data-poll>Answer now</button></div>`:''}
   <div class="card"><div class="row" style="justify-content:space-between"><div><p class="eyebrow">Tonight</p><b>${S.met} people met · ${S.pts} points</b></div><button class="btn ghost" data-tab="mis">Secret tasks</button></div></div>
@@ -333,11 +396,11 @@ function mis(){
 }
 function avatar(p){return `<svg viewBox="0 0 100 100"><circle cx="50" cy="38" r="20" fill="#3d0d1d"/><path d="M14 96c4-22 18-32 36-32s32 10 36 32z" fill="#3d0d1d"/><circle cx="72" cy="22" r="9" fill="#eb6025"/></svg>`}
 function match(){
- const p=PEOPLE[S.idx];
+ const D=deck(),p=PEOPLE[D[S.idx]];
  body.innerHTML=`
-  <div class="row" style="justify-content:space-between;margin-top:10px"><h2 style="font-size:28px">Match</h2><span class="small">${Math.max(PEOPLE.length-S.idx,0)} here tonight</span></div>
+  <div class="row" style="justify-content:space-between;margin-top:10px"><h2 style="font-size:28px">Match</h2><span class="small">${Math.max(D.length-S.idx,0)} left tonight</span></div>
   ${p?`<div class="deck"><div class="prof" id="prof"><div class="av" style="background:${p.c}">${avatar(p)}</div>
-   <span class="stamp y" id="sy">Connect</span><span class="stamp n" id="sn">Skip</span>
+   <div class="why">${esc(why(p))}</div><span class="stamp y" id="sy">Connect</span><span class="stamp n" id="sn">Skip</span>
    <h3>${esc(p.h)}</h3><div><span class="tag">${esc(p.r)}</span><span class="tag">${esc(p.s)}</span><span class="tag">${esc(p.st)}</span><span class="tag" style="background:#e8f1e4">Here tonight</span></div>
    <p class="kv"><b>Looking for</b>${esc(p.look)}</p><p class="kv"><b>Can offer</b>${esc(p.off)}</p></div></div>
    <div class="swb"><button aria-label="Skip" data-sw="0">${ICON.x}</button><button aria-label="Connect" data-sw="1">${ICON.y}</button></div>`
@@ -352,10 +415,10 @@ function match(){
  c.addEventListener('pointerup',up);c.addEventListener('pointercancel',up);
 }
 function swipe(yes){
- const c=$('#prof');const p=PEOPLE[S.idx];
+ const c=$('#prof');const pi=deck()[S.idx],p=PEOPLE[pi];
  if(c){c.style.transform=`translateX(${yes?420:-420}px) rotate(${yes?20:-20}deg)`;}
  setTimeout(()=>{
-  if(yes&&p.likes){S.matches.push(S.idx);S.idx++;render();openSheet(`<p class="eyebrow">It is a match</p><h2 style="font-size:32px">You and ${esc(p.h)} want to meet</h2><p>You are both here. The app suggests the coffee bar at 19:10. You stay anonymous until you both choose to share names.</p><button class="btn full" data-closesheet>Great, I will be there</button>`)}
+  if(yes&&p.likes){S.matches.push(pi);S.idx++;render();openSheet(`<p class="eyebrow">It is a match</p><h2 style="font-size:32px">You and ${esc(p.h)} want to meet</h2><p>You are both here. The app suggests the coffee bar at 19:10. You stay anonymous until you both choose to share names.</p><button class="btn full" data-closesheet>Great, I will be there</button>`)}
   else{S.idx++;render();if(yes)toast('Request sent. We will tell you if they connect back.')}
  },220);
 }
@@ -389,6 +452,25 @@ function pollSheet(){
   ${q.o.map((o,i)=>`<button class="opt ${S.vote===i?'me':''}" data-vote="${i}"><i style="width:${S.vote!==null?poll.votes[i]/tot*100:0}%"></i><span>${esc(o)}</span><span>${S.vote!==null?Math.round(poll.votes[i]/tot*100)+'%':''}</span></button>`).join('')}
   <p class="small">${S.vote!==null?'Thanks. Results are on the big screen.':'Your answer is anonymous.'}</p><button class="btn ghost full" data-closesheet>Close</button>`);
 }
+function qr(){let x=7,h='';const N=25,rnd=()=>(x=(x*16807)%2147483647)/2147483647;
+ const fin=(a,b)=>`<rect x="${a}" y="${b}" width="7" height="7" fill="#3d0d1d"/><rect x="${a+1}" y="${b+1}" width="5" height="5" fill="#fff"/><rect x="${a+2}" y="${b+2}" width="3" height="3" fill="#3d0d1d"/>`;
+ for(let i=0;i<N;i++)for(let j=0;j<N;j++){if((i<8&&j<8)||(i<8&&j>16)||(i>16&&j<8))continue;if(rnd()<.48)h+=`<rect x="${i}" y="${j}" width="1" height="1"/>`}
+ return `<svg viewBox="0 0 ${N} ${N}" fill="#3d0d1d" shape-rendering="crispEdges" role="img" aria-label="QR code">${h}${fin(0,0)}${fin(18,0)}${fin(0,18)}<rect x="10" y="10" width="5" height="5" fill="#eb6025"/></svg>`}
+function setup(){
+ $('#evSel').innerHTML=Object.entries(EVENTS).map(([k,v])=>`<option value="${k}" ${T.ev===k?'selected':''}>${v.n}</option>`).join('');
+ $('#evFocus').textContent=EV().d;$('#evName').textContent='Minc '+EV().n;$('#doorQr').innerHTML=qr();
+ const allN=[...new Set(Object.values(NEEDS).flat())];
+ $('#mbList').innerHTML=(T.missions[T.ev]||[]).map((m,i)=>`<div class="mb">
+  <div class="row"><label>For<select data-mi="${i}" data-f="r">${['Any',...ROLES].map(r=>`<option ${m.r===r?'selected':''}>${r}</option>`).join('')}</select></label>
+  <label>Who needs<select data-mi="${i}" data-f="n">${['Any',...(m.r==='Any'?allN:NEEDS[m.r])].map(n=>`<option ${m.n===n?'selected':''}>${esc(n)}</option>`).join('')}</select></label></div>
+  <label>Mission<input data-mi="${i}" data-f="t" value="${esc(m.t)}"></label>
+  <label>Details<textarea data-mi="${i}" data-f="d">${esc(m.d)}</textarea></label>
+  <div class="row" style="justify-content:space-between"><span class="small">${i===0?'Checked first':'Checked in this order'}</span><button class="btn ghost" style="flex:none;min-height:38px;padding:6px 14px" data-del="${i}">Remove</button></div></div>`).join('');
+}
+function teamChanged(full){saveT();if(full)setup();if(S.step>=3&&(S.tab==='now'||S.tab==='mis'))render();else if(S.step<3)onboard()}
+document.addEventListener('input',e=>{const t=e.target;if(t.dataset.mi===undefined)return;const m=T.missions[T.ev][+t.dataset.mi];m[t.dataset.f]=t.value;if(t.dataset.f==='r')m.n='Any';teamChanged(t.tagName==='SELECT')});
+$('#evSel').addEventListener('change',e=>{T.ev=e.target.value;Object.assign(room,EVENTS[T.ev].room);S.idx=0;saveT();setup();big();bi();if(S.step>=3)render();else onboard()});
+$('#addM').addEventListener('click',()=>{T.missions[T.ev].push(M('Founder','Any','New mission','Describe what the guest should do.'));teamChanged(true)});
 // host
 function hostQs(){$('#qs').innerHTML=QS.map((q,i)=>`<button data-q="${i}" class="${poll.qi===i?'on':''}">${esc(q.q)}</button>`).join('')}
 function big(){
@@ -414,8 +496,8 @@ function bump(id){const e=$('#'+id);if(e){e.classList.remove('bump');void e.offs
 // events
 document.addEventListener('click',e=>{
  const b=e.target.closest('button');if(!b)return;const d=b.dataset;
- if(d.k){S[d.k]=d.val;if(d.k==='role')S.need=null;save();return onboard()}
- if(d.go){S.step=+d.go;save();if(S.step===2)toast(`Welcome, ${S.handle}. You are anonymous.`);return render()}
+ if(d.k){S[d.k]=d.val;S.idx=0;if(d.k==='role')S.need=null;save();return onboard()}
+ if(d.go){S.step=+d.go;save();if(S.step===1)toast(`Checked in to ${EV().n}.`);if(S.step===3)toast(`Welcome, ${S.handle}. You are anonymous.`);return render()}
  if(d.tab){S.tab=d.tab;return render()}
  if(d.done){if(!S.done.includes(d.done)){S.done.push(d.done);const p=d.done==='main'?40:SECRET[+d.done.slice(1)].p;S.pts+=p;S.met++;toast(`+${p} points. You have met ${S.met} people tonight.`);big()}return render()}
  if(d.sw)return swipe(d.sw==='1');
@@ -426,15 +508,16 @@ document.addEventListener('click',e=>{
  if(d.chat){openSheet(`<p class="eyebrow">Chat</p><h2 style="font-size:24px">${esc(PEOPLE[+d.chat].h)}</h2><div class="card lil">Hey! See you at the coffee bar at 19:10?</div><p class="small">Messages stay in the app. Names are shown only if you both share them.</p><button class="btn full" data-closesheet>Send</button>`);return}
  if(d.hi){toast(`Message sent to ${d.hi}.`);return}
  if(d.scout!==undefined){S.scout=!S.scout;toast(S.scout?'You are now a Minc scout.':'Scouting paused.');return render()}
- if(d.edit){S.step=1;return render()}
+ if(d.edit){S.step=2;S.idx=0;return render()}
+ if(d.del){T.missions[T.ev].splice(+d.del,1);return teamChanged(true)}
  if(d.q){poll.qi=+d.q;hostQs();return}
- if(d.v){document.querySelectorAll('.views button').forEach(x=>x.setAttribute('aria-pressed',x===b));['host','bi','about'].forEach(v=>$('#p-'+v).hidden=v!==d.v);if(d.v==='bi')bi();return}
+ if(d.v){document.querySelectorAll('.views button').forEach(x=>x.setAttribute('aria-pressed',x===b));['host','team','bi','about'].forEach(v=>$('#p-'+v).hidden=v!==d.v);if(d.v==='bi')bi();return}
 });
 document.addEventListener('change',e=>{if(e.target.id==='share'){S.shared=e.target.checked;toast(S.shared?'Thanks. Minc can now follow up with intros.':'You are anonymous again.');render();bi()}});
 $('#scrim').addEventListener('click',closeSheet);
-$('#launch').addEventListener('click',()=>{poll.open=true;poll.votes=[0,0,0,0];S.vote=null;big();if(S.step>=2){pollSheet();render()}else toast('Join on the phone first to answer the poll.')});
-$('#close').addEventListener('click',()=>{poll.open=false;big();if(S.step>=2)render()});
-$('#reset').addEventListener('click',()=>{S=fresh();poll={qi:0,open:false,votes:[0,0,0,0]};save();closeSheet();hostQs();big();render()});
+$('#launch').addEventListener('click',()=>{poll.open=true;poll.votes=[0,0,0,0];S.vote=null;big();if(S.step>=3){pollSheet();render()}else toast('Join on the phone first to answer the poll.')});
+$('#close').addEventListener('click',()=>{poll.open=false;big();if(S.step>=3)render()});
+$('#reset').addEventListener('click',()=>{S=fresh();T={ev:'cap',missions:JSON.parse(JSON.stringify(DEFM))};saveT();Object.assign(room,EVENTS.cap.room);setup();poll={qi:0,open:false,votes:[0,0,0,0]};save();closeSheet();hostQs();big();render()});
 // live ticks
 setInterval(()=>{
  const r=Math.random();
@@ -444,7 +527,7 @@ setInterval(()=>{
  big();
 },2200);
 setInterval(()=>{const d=new Date();$('#clock').textContent=String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')},10000);
-hostQs();big();bi();render();
+setup();hostQs();big();bi();render();
 }
 </script>
 </body>
