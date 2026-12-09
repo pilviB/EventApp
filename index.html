@@ -1,42 +1,451 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Event App</title>
-  <style>
-    body {
-      margin: 0;
-      min-height: 100vh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-family: system-ui, -apple-system, sans-serif;
-      background: #f4f4f5;
-    }
-    #action-button {
-      padding: 16px 40px;
-      font-size: 1.25rem;
-      border: none;
-      border-radius: 8px;
-      background: #d4d4d8;
-      color: #18181b;
-      cursor: pointer;
-      transition: background 0.2s, color 0.2s;
-    }
-    #action-button.done {
-      background: #16a34a;
-      color: #fff;
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Minc Event App</title>
+<meta name="claude:search" content="Clickable mockup of an event app for an incubator: attendees answer a few anonymous questions, see a live count of founders, investors and corporates in the room, get personal networking missions and secret tasks, swipe to match, and answer live polls. A host big-screen view and a data insights view sit beside the phone. Styled in deep wine red, cream and orange with a serif display face.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500&family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: confident, warm, a little playful, like the Minc site: a powerhouse that still feels like a house party.
+   IDEA: the event badge and the stage screen; one app on the phone, one on the big screen, one for the data team.
+   PICTURE: a phone running the real flow, beside the host screen that drives it.
+   COLOUR and TYPE: Minc tokens: wine #3d0d1d, cream #fff7eb, orange #eb6025, lilac #f7e8ff. Fraunces (stand-in for Season Mix) + Plus Jakarta Sans.
+   LAYOUT: wine stage band; phone left, switchable host / insights panel right; stacks on phones. */
+:root{color-scheme:light;--wine:#3d0d1d;--wine2:#5a2234;--or:#eb6025;--cream:#fff7eb;--lilac:#f7e8ff;--white:#fff;--muted:#815f65;--onwine:#e9c9c3;--line:#e2d4cc;--ok:#2f7d4f;
+--disp:"Fraunces","Season Mix",Georgia,serif;--sans:"Plus Jakarta Sans",system-ui,sans-serif}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--wine);color:var(--wine);font:16px/1.5 var(--sans);overflow-x:clip}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible{outline:3px solid var(--or);outline-offset:2px}
+h1,h2,h3{font-family:var(--disp);font-weight:500;letter-spacing:-.015em;line-height:1.08;margin:0;text-wrap:balance}
+.top{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:end;justify-content:space-between;padding:28px max(4vw,16px) 8px;color:var(--cream);max-width:1320px;margin:auto}
+.top h1{font-size:clamp(30px,4vw,48px)}
+.top p{margin:6px 0 0;color:var(--onwine);max-width:58ch}
+.views{display:flex;gap:6px;background:var(--wine2);padding:5px;border-radius:26px;flex-wrap:wrap}
+.views button{border:0;background:none;color:var(--cream);padding:10px 16px;border-radius:999px;font-weight:600;font-size:14px;min-height:44px}
+.views button[aria-pressed=true]{background:var(--cream);color:var(--wine)}
+.stage{display:grid;grid-template-columns:400px minmax(0,1fr);gap:clamp(20px,3vw,48px);padding:20px max(4vw,16px) 48px;max-width:1320px;margin:auto;align-items:start}
+.note{color:var(--onwine);font-size:13px;margin:10px 4px 0;text-align:center}
+/* phone */
+.phone{width:min(390px,100%);height:800px;margin:auto;background:#1b0610;border-radius:52px;padding:12px;box-shadow:0 30px 80px rgba(0,0,0,.45),inset 0 0 0 2px #6b3446}
+.scr{position:relative;height:100%;background:var(--cream);border-radius:41px;overflow:clip;display:flex;flex-direction:column}
+.sb{display:flex;justify-content:space-between;padding:14px 28px 4px;font-size:13px;font-weight:700}
+.body{flex:1;overflow-y:auto;padding:6px 18px 18px;scrollbar-width:none}
+.tabs{display:grid;grid-template-columns:repeat(5,1fr);border-top:1px solid var(--line);background:var(--white);padding:6px 4px 16px}
+.tabs button{border:0;background:none;display:grid;justify-items:center;gap:2px;font-size:11px;font-weight:600;color:var(--muted);min-height:48px;padding:4px 0;position:relative}
+.tabs button svg{width:22px;height:22px}
+.tabs button[aria-current=page]{color:var(--or)}
+.dot{position:absolute;top:2px;right:24%;background:var(--or);color:var(--white);font-size:10px;border-radius:9px;padding:0 5px;line-height:16px}
+.card{background:var(--white);border-radius:20px;padding:16px;margin:12px 0;box-shadow:0 1px 0 var(--line)}
+.card.dark{background:var(--wine);color:var(--cream)}
+.card.lil{background:var(--lilac)}
+.card.or{background:var(--or);color:var(--wine)}
+.eyebrow{font-size:13px;font-weight:600;color:var(--muted);margin:0 0 4px}
+.dark .eyebrow{color:var(--onwine)}
+.btn{border:0;border-radius:999px;padding:12px 20px;font-weight:600;min-height:44px;background:var(--or);color:var(--wine)}
+.btn.w{background:var(--wine);color:var(--cream)}
+.btn.ghost{background:none;box-shadow:inset 0 0 0 1.5px currentColor}
+.btn.full{width:100%}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 4px}
+.chip{border:1.5px solid var(--line);background:var(--white);border-radius:999px;padding:9px 14px;font-size:14px;font-weight:600;min-height:40px}
+.chip[aria-pressed=true]{background:var(--wine);border-color:var(--wine);color:var(--cream)}
+.live{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
+.live div{background:var(--wine2);border-radius:14px;padding:10px 8px;text-align:center}
+.live b{display:block;font-family:var(--disp);font-size:30px;font-weight:500;line-height:1.1;color:var(--cream)}
+.live span{font-size:12px;color:var(--onwine)}
+.pulse{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--or);margin-right:6px;animation:p 1.6s infinite}
+@keyframes p{50%{opacity:.25}}
+.bump{animation:b .5s}@keyframes b{40%{transform:scale(1.18);color:var(--or)}}
+.task{display:flex;gap:12px;align-items:flex-start}
+.task .ic{flex:none;width:44px;height:44px;border-radius:14px;background:var(--lilac);display:grid;place-items:center;font-family:var(--disp);font-size:22px}
+.task.done{opacity:.55}.task.done h3{text-decoration:line-through}
+.task h3{font-family:var(--sans);font-weight:700;font-size:15px;letter-spacing:0}
+.task p{margin:2px 0 8px;font-size:14px;color:var(--muted)}
+.pts{font-size:12px;font-weight:700;color:var(--or)}
+/* swipe */
+.deck{position:relative;height:430px;margin-top:8px}
+.prof{position:absolute;inset:0;border-radius:24px;background:var(--white);padding:20px;display:flex;flex-direction:column;touch-action:pan-y;user-select:none;box-shadow:0 8px 24px rgba(61,13,29,.12);transition:transform .3s}
+.prof.drag{transition:none}
+.prof .av{height:150px;border-radius:16px;display:grid;place-items:center;margin-bottom:14px}
+.prof .av svg{width:90px;height:90px}
+.prof h3{font-size:24px}
+.tag{display:inline-block;font-size:12px;font-weight:700;border-radius:999px;padding:3px 10px;background:var(--lilac);margin:6px 4px 0 0}
+.kv{font-size:14px;margin:8px 0 0}.kv b{display:block;font-size:12px;color:var(--muted)}
+.stamp{position:absolute;top:24px;font-family:var(--disp);font-size:28px;padding:2px 12px;border:3px solid;border-radius:10px;opacity:0}
+.stamp.y{left:20px;color:var(--ok);transform:rotate(-12deg)}.stamp.n{right:20px;color:var(--or);transform:rotate(12deg)}
+.swb{display:flex;justify-content:center;gap:24px;margin-top:14px}
+.swb button{width:60px;height:60px;border-radius:50%;border:0;background:var(--white);box-shadow:0 4px 14px rgba(61,13,29,.15);font-size:26px;display:grid;place-items:center}
+.swb svg{width:26px;height:26px}
+/* overlays */
+.sheet{position:absolute;inset:auto 0 0 0;background:var(--white);border-radius:28px 28px 0 0;padding:22px 20px 28px;box-shadow:0 -10px 40px rgba(61,13,29,.25);transform:translateY(105%);transition:transform .35s cubic-bezier(.2,.8,.2,1);z-index:5}
+.sheet.on{transform:none}
+.scrim{position:absolute;inset:0;background:rgba(61,13,29,.45);opacity:0;pointer-events:none;transition:opacity .3s;z-index:4}
+.scrim.on{opacity:1;pointer-events:auto}
+.opt{display:flex;justify-content:space-between;width:100%;text-align:left;border:1.5px solid var(--line);background:var(--cream);border-radius:14px;padding:13px 14px;margin:8px 0;font-weight:600;position:relative;overflow:hidden;min-height:48px}
+.opt i{position:absolute;inset:0 auto 0 0;background:var(--lilac);z-index:0;transition:width .5s;font-style:normal}
+.opt span{position:relative;z-index:1}
+.opt.me{border-color:var(--or)}
+.toast{position:absolute;left:16px;right:16px;top:44px;background:var(--wine);color:var(--cream);border-radius:16px;padding:12px 14px;font-size:14px;z-index:6;transform:translateY(calc(-100% - 70px));visibility:hidden;transition:transform .35s,visibility .35s}
+.toast.on{transform:none;visibility:visible}
+.switch{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 0;border-top:1px solid var(--line)}
+.switch input{appearance:none;width:50px;height:30px;border-radius:15px;background:var(--line);position:relative;flex:none;cursor:pointer;transition:background .2s}
+.switch input::after{content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:var(--white);transition:left .2s}
+.switch input:checked{background:var(--or)}.switch input:checked::after{left:23px}
+.person{display:flex;gap:12px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
+.person:first-of-type{border-top:0}
+.ava{flex:none;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;font-weight:700;color:var(--cream);background:var(--wine2)}
+.person p{margin:0;font-size:13px;color:var(--muted)}
+.small{font-size:13px;color:var(--muted)}
+/* panels */
+.panel{background:var(--cream);border-radius:28px;padding:clamp(18px,2.6vw,32px);min-height:800px}
+.panel[hidden]{display:none}
+.big{background:var(--wine);color:var(--cream);border-radius:20px;padding:clamp(18px,3vw,36px);margin-top:16px}
+.big h2{font-size:clamp(26px,3vw,40px)}
+.bars .r{display:grid;grid-template-columns:minmax(0,1fr) 3.2em;gap:10px;align-items:center;margin:12px 0}
+.bars .t{position:relative;border-radius:12px;background:rgba(255,247,235,.1);padding:12px 14px;font-weight:600;overflow:hidden}
+.bars .t i{position:absolute;inset:0 auto 0 0;background:var(--or);transition:width .6s;font-style:normal}
+.bars .t span{position:relative}
+.bars .r>b{text-align:right;font-family:var(--disp);font-size:22px;font-weight:500}
+.lt .t{background:var(--lilac)}.lt .t i{background:var(--wine)}.lt .t i+span{color:var(--cream);mix-blend-mode:normal}
+.qs{display:grid;gap:8px;margin-top:12px}
+.qs button{text-align:left;border:1.5px solid var(--line);background:var(--white);border-radius:14px;padding:12px 14px;font-weight:600;min-height:48px}
+.qs button.on{border-color:var(--or);background:var(--or)}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:16px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:16px}
+.kpi{background:var(--white);border-radius:18px;padding:14px 16px}
+.kpi b{display:block;font-family:var(--disp);font-size:36px;font-weight:500;line-height:1.1}
+.kpi span{font-size:13px;color:var(--muted)}
+.kpi em{font-style:normal;font-size:12px;font-weight:700;color:var(--ok)}
+.hb .r{display:grid;grid-template-columns:8.5em minmax(0,1fr) 3em;gap:10px;align-items:center;font-size:14px;margin:8px 0}
+.hb .r>div{height:14px;background:var(--lilac);border-radius:7px;overflow:hidden}
+.hb .r>div i{display:block;height:100%;background:var(--wine);border-radius:7px}
+.hb .r>div i.o{background:var(--or)}
+.hb .r b{text-align:right}
+.ins{border-left:4px solid var(--or);padding:4px 0 4px 14px;margin:14px 0}
+.ins b{display:block}
+.lead{display:grid;grid-template-columns:2em minmax(0,1fr) 3em;gap:8px;padding:8px 0;border-top:1px solid rgba(255,247,235,.15);font-weight:600}
+.lead.me{color:var(--or)}
+.lead span:last-child{text-align:right}
+@media(max-width:900px){.stage{grid-template-columns:minmax(0,1fr)}.panel{min-height:0}.stage>.side{order:2}}
+@media(max-width:600px){.phone{height:760px;border-radius:44px;padding:8px}.scr{border-radius:36px}.top{padding-top:20px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
 </head>
 <body>
-  <button id="action-button" type="button">Press me</button>
-  <script>
-    const button = document.getElementById('action-button');
-    button.addEventListener('click', () => {
-      button.classList.add('done');
-    });
-  </script>
+<header class="top">
+  <div>
+    <h1>Minc event app</h1>
+    <p>One app for every Minc event. Try it as a guest on the phone, then run the room from the host screen or look at what the data team sees.</p>
+  </div>
+  <div class="views" role="group" aria-label="Side panel">
+    <button data-v="host" aria-pressed="true">Host big screen</button>
+    <button data-v="bi" aria-pressed="false">Minc insights</button>
+    <button data-v="about" aria-pressed="false">How to test</button>
+  </div>
+</header>
+
+<main class="stage">
+  <div>
+    <div class="phone">
+      <div class="scr" id="scr">
+        <div class="sb"><span id="clock">18:42</span><span>Minc Capital Night</span></div>
+        <div class="body" id="body"></div>
+        <nav class="tabs" id="tabs" hidden></nav>
+        <div class="scrim" id="scrim"></div>
+        <div class="sheet" id="sheet"></div>
+        <div class="toast" id="toast" role="status"></div>
+      </div>
+    </div>
+    <p class="note">Sample people and numbers. Nothing you tap leaves this page. <button class="btn ghost" id="reset" style="color:var(--cream);padding:6px 14px;min-height:36px;margin-left:6px">Restart demo</button></p>
+  </div>
+
+  <section class="side">
+    <div class="panel" id="p-host">
+      <p class="eyebrow">Host view · on the big screen at Minc</p>
+      <h2 style="font-size:clamp(26px,3vw,36px)">Ask the room. Results land live.</h2>
+      <p class="small" style="max-width:60ch">Pick a question and launch it. It pops up on every phone, including the one on the left. Votes from the rest of the room are simulated.</p>
+      <div class="qs" id="qs"></div>
+      <div class="row" style="margin-top:12px"><button class="btn w" id="launch">Launch on all phones</button><button class="btn ghost" id="close">Close poll</button></div>
+      <div class="big">
+        <div class="row" style="justify-content:space-between"><p class="eyebrow" style="margin:0"><span class="pulse"></span><span id="bigState">No poll running</span></p><p class="eyebrow" style="margin:0"><span id="bigVotes">0</span> votes</p></div>
+        <h2 id="bigQ" style="margin:10px 0 6px">Launch a poll to see it here</h2>
+        <div class="bars" id="bigBars"></div>
+        <div class="live" id="bigLive"></div>
+      </div>
+      <div class="big" style="background:var(--wine2)">
+        <p class="eyebrow" style="color:var(--onwine)">Connection race · people met tonight</p>
+        <div id="board"></div>
+      </div>
+    </div>
+
+    <div class="panel" id="p-bi" hidden>
+      <p class="eyebrow">Minc insights · Capital Night, sample data</p>
+      <h2 style="font-size:clamp(26px,3vw,36px)">Founders came for capital, but investors were outnumbered 5 to 1</h2>
+      <div class="kpis" id="kpis"></div>
+      <div class="grid2">
+        <div class="card"><h3 style="font-size:20px">What founders need right now</h3><p class="small">From the pre-event questions, anonymous</p><div class="hb" id="needs"></div></div>
+        <div class="card"><h3 style="font-size:20px">From guest to known member</h3><p class="small">Behaviour first, identity second</p><div class="hb" id="funnel"></div></div>
+      </div>
+      <div class="card">
+        <h3 style="font-size:20px">What to do next</h3>
+        <div class="ins"><b>Invite 8 more angels to the next Capital Night.</b><span class="small">Founders who matched an investor stayed 41 minutes longer and rated the event 4.6 vs 3.9.</span></div>
+        <div class="ins"><b>Run a customer-intro format for B2B founders.</b><span class="small">31% named customers as their main blocker, and only 9 corporates attended.</span></div>
+        <div class="ins"><b>Ask alumni to scout.</b><span class="small">Alumni completed twice as many "find this founder" missions as anyone else.</span></div>
+      </div>
+      <div class="card lil">
+        <h3 style="font-size:20px">Data we collect, and when</h3>
+        <p class="small" style="color:var(--wine)">Before identity opt-in: role, stage, sector, need, missions, matches, poll answers, all tied to an anonymous handle. After opt-in: the same profile is joined with CRM, program and alumni records. Guests can delete or go anonymous again at any time.</p>
+      </div>
+    </div>
+
+    <div class="panel" id="p-about" hidden>
+      <p class="eyebrow">How to test</p>
+      <h2 style="font-size:clamp(26px,3vw,36px)">A five-minute walk through the evening</h2>
+      <ol style="padding-left:20px;max-width:62ch">
+        <li>Join as a guest on the phone. Pick a role and what you need; the app gives you an anonymous handle.</li>
+        <li>On <b>Now</b>, watch the live count of investors, founders and corporates tick up as people arrive.</li>
+        <li>Open <b>Missions</b> for your personal task and the secret tasks. Mark some as done to climb the connection race.</li>
+        <li>Swipe on <b>Match</b>. Some people have already liked you, so you will get matches.</li>
+        <li>Switch to the host view and launch a poll. Answer it on the phone and watch the big screen.</li>
+        <li>In <b>Me</b>, choose to share your identity. Check <b>Minc insights</b> to see what that unlocks for the data team.</li>
+        <li>Try <b>Alumni</b> for the all-year community, scouts and buddies.</li>
+      </ol>
+      <p class="small">Your progress is kept in this browser only. Use Restart demo to start over.</p>
+    </div>
+  </section>
+</main>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ICON={
+ now:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M5 12a7 7 0 0 1 14 0M2 12a10 10 0 0 1 20 0"/></svg>',
+ mis:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 21V4h11l-2 4 2 4H5"/></svg>',
+ match:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20s-8-4.8-8-10.5A4.5 4.5 0 0 1 12 7a4.5 4.5 0 0 1 8 2.5C20 15.2 12 20 12 20z"/></svg>',
+ alu:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="8" cy="9" r="3"/><circle cx="17" cy="10" r="2.5"/><path d="M2 20c0-3.3 2.7-6 6-6s6 2.7 6 6M14 15.5c3 0 7 1 7 4.5"/></svg>',
+ me:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>',
+ x:'<svg viewBox="0 0 24 24" fill="none" stroke="#eb6025" stroke-width="3" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>',
+ y:'<svg viewBox="0 0 24 24" fill="#2f7d4f"><path d="M12 21s-9-5.4-9-11.8A5 5 0 0 1 12 6a5 5 0 0 1 9 3.2C21 15.6 12 21 12 21z"/></svg>'
+};
+const ROLES=['Founder','Investor','Corporate','Alumni'];
+const NEEDS={Founder:['Capital','Customers','Co-founder','Talent','Feedback'],Investor:['Deal flow','Co-investors','Sector insight'],Corporate:['Startups to pilot','Innovation scouting','Talent'],Alumni:['Give back as scout','Find a buddy','Customers','Capital']};
+const STAGES=['Idea','Pre-seed','Seed','Series A+'];
+const SECTORS=['Fintech','Climate','Health','Games','B2B SaaS','Retail'];
+const ANIM=['Otter','Lynx','Heron','Fox','Badger','Puffin','Moose','Hare'];const ADJ=['Orange','Bold','Swift','Quiet','Bright','Brave'];
+const PEOPLE=[
+ {h:'Lilac Heron',r:'Investor',s:'Climate',st:'Pre-seed & seed',look:'Climate founders with first paying pilots',off:'Tickets of €100–400k, intros to Nordic LPs',likes:1,c:'#f7e8ff'},
+ {h:'Swift Lynx',r:'Founder',s:'Fintech',st:'Pre-seed',look:'An angel who knows payments',off:'Beta access, open to advisors',likes:1,c:'#ffe1cf'},
+ {h:'Quiet Moose',r:'Corporate',s:'Retail',st:'Innovation lead',look:'Startups to pilot in 40 stores this spring',off:'Paid pilots, a test budget',likes:0,c:'#e8f1e4'},
+ {h:'Bright Puffin',r:'Investor',s:'B2B SaaS',st:'Seed',look:'B2B teams with €10k+ MRR',off:'Lead or follow, fast decisions',likes:1,c:'#f7e8ff'},
+ {h:'Brave Fox',r:'Alumni',s:'Games',st:'Exited 2023',look:'First-time founders to buddy with',off:'Two hours a month, honest feedback',likes:1,c:'#ffe1cf'},
+ {h:'Bold Badger',r:'Founder',s:'Health',st:'Seed',look:'A CTO co-founder',off:'Equity, a clinical partner on board',likes:0,c:'#e8f1e4'},
+ {h:'Orange Hare',r:'Corporate',s:'Fintech',st:'Bank, venture arm',look:'Open-banking startups',off:'Sandbox access, procurement fast-track',likes:1,c:'#f7e8ff'}
+];
+const SECRET=[
+ {i:'★',t:'Jump on stage',d:'Grab the mic for 30 seconds and share one challenge you are stuck on.',p:50},
+ {i:'?',t:'Talk to a stranger',d:'Find someone you have never met and ask what they are building.',p:20},
+ {i:'✋',t:'High-five a host',d:'Anyone in an orange Minc lanyard counts.',p:10},
+ {i:'✎',t:'Post what you are stuck on',d:'Share it on the wall. Someone with an answer gets pinged.',p:20},
+ {i:'◎',t:'Find this founder',d:'"Swift Lynx" is building payments for gig workers. Find them before 19:30.',p:30}
+];
+const QS=[
+ {q:'What should we do next?',o:['Keep networking for 15 min','Bring on the next speaker','Speed-matching round']},
+ {q:'What is your biggest blocker right now?',o:['Capital','Customers','Team','Focus']},
+ {q:'Who do you want to meet in round two?',o:['Investors','Corporates','Other founders','Alumni']}
+];
+const fresh=()=>({step:0,role:null,need:null,stage:null,sector:null,handle:ADJ[Math.floor(Math.random()*6)]+' '+ANIM[Math.floor(Math.random()*8)],tab:'now',done:[],idx:0,matches:[],shared:false,scout:false,vote:null,pts:0,met:0});
+let S;try{S=JSON.parse(localStorage.getItem('mincEvt'))}catch(e){}
+if(!S||typeof S!=='object')S=fresh();
+const save=()=>{try{localStorage.setItem('mincEvt',JSON.stringify(S))}catch(e){}};
+const room={inv:9,fou:47,cor:6,alu:11};
+let poll={qi:0,open:false,votes:[0,0,0,0]};
+const body=$('#body'),tabs=$('#tabs');
+
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove('on'),2600)}
+function chips(name,list,val){return `<div class="chips">${list.map(x=>`<button class="chip" data-k="${name}" data-val="${esc(x)}" aria-pressed="${x===val}">${esc(x)}</button>`).join('')}</div>`}
+function mission(){
+ const sec=S.sector||'your sector',n=S.need;
+ if(S.role==='Investor')return {t:`Meet 2 ${sec} founders raising now`,d:`Five ${sec} founders tonight are raising. Two of them sit by the window. Ask them what their last customer said.`};
+ if(S.role==='Corporate')return {t:'Find a startup you could pilot this quarter',d:`Three founders tonight are looking for ${sec} pilots. Look for the lilac badges and ask what a first test would cost.`};
+ if(n==='Capital')return {t:`Sit next to a ${sec} investor at the next talk`,d:`${room.inv} investors are here. Two invest in ${sec} at your stage. One wears a green scarf and sits in row 3.`};
+ if(n==='Customers')return {t:'Pitch a corporate in under two minutes',d:`${room.cor} corporates are here. The retail innovation lead is at the coffee bar and has a pilot budget.`};
+ if(n==='Give back as scout')return {t:'Scout one founder worth backing',d:'Talk to two first-time founders and flag the strongest one to the Minc team.'};
+ return {t:`Find someone who can help with ${String(n||'your goal').toLowerCase()}`,d:'Ask a host in an orange lanyard to introduce you, or swipe on Match to find them.'};
+}
+function liveHTML(){return `<div class="live"><div><b id="cI">${room.inv}</b><span>Investors</span></div><div><b id="cF">${room.fou}</b><span>Founders</span></div><div><b id="cC">${room.cor}</b><span>Corporates</span></div></div>`}
+
+function render(){
+ if(S.step<2){tabs.hidden=true;return onboard()}
+ tabs.hidden=false;
+ const t=[['now','Now'],['mis','Missions'],['match','Match'],['alu','Alumni'],['me','Me']];
+ tabs.innerHTML=t.map(([k,l])=>`<button data-tab="${k}" ${S.tab===k?'aria-current="page"':''}>${ICON[k]}${l}${k==='match'&&S.matches.length?`<span class="dot">${S.matches.length}</span>`:''}</button>`).join('');
+ ({now,mis,match,alu,me})[S.tab]();body.scrollTop=0;save();
+}
+function onboard(){
+ if(S.step===0){body.innerHTML=`
+  <div style="padding:30px 4px 0">
+   <p class="eyebrow">Tonight at Minc, Malmö</p>
+   <h2 style="font-size:40px">Capital Night</h2>
+   <p>Meet the people who can help you get customers and capital. Answer four quick questions and we will point you to the right people.</p>
+   <div class="card dark"><p class="eyebrow"><span class="pulse"></span>In the room right now</p>${liveHTML()}</div>
+   <div class="card lil"><b>You start anonymous.</b><p class="small" style="margin:4px 0 0;color:var(--wine)">No name, no email. You choose later if you want to share who you are.</p></div>
+   <button class="btn full" data-go="1">Join as a guest</button>
+  </div>`;return}
+ const ok=S.role&&S.need&&S.stage&&S.sector;
+ body.innerHTML=`
+  <div style="padding:10px 4px 0">
+   <p class="eyebrow">Four questions · about 30 seconds</p>
+   <h2 style="font-size:28px">Where are you right now?</h2>
+   <p class="small" style="margin-top:14px"><b style="color:var(--wine)">I am a…</b></p>${chips('role',ROLES,S.role)}
+   ${S.role?`<p class="small" style="margin-top:12px"><b style="color:var(--wine)">What would help you most tonight?</b></p>${chips('need',NEEDS[S.role],S.need)}`:''}
+   <p class="small" style="margin-top:12px"><b style="color:var(--wine)">Stage</b></p>${chips('stage',STAGES,S.stage)}
+   <p class="small" style="margin-top:12px"><b style="color:var(--wine)">Sector</b></p>${chips('sector',SECTORS,S.sector)}
+   <button class="btn full" data-go="2" ${ok?'':'disabled style="opacity:.45"'}>Get my missions</button>
+  </div>`;
+}
+function now(){
+ const m=mission();
+ body.innerHTML=`
+  <p class="eyebrow" style="margin-top:8px">Hi, ${esc(S.handle)}</p>
+  <h2 style="font-size:28px">Here is who is in the room</h2>
+  <div class="card dark"><p class="eyebrow"><span class="pulse"></span>Live, anonymous count</p>${liveHTML()}<p class="small" style="color:var(--onwine);margin:10px 0 0">Plus <b id="cA">${room.alu}</b> alumni. 2 investors match your profile.</p></div>
+  <div class="card or"><p class="eyebrow" style="color:var(--wine)">Your mission</p><h3 style="font-size:22px">${esc(m.t)}</h3><p style="margin:6px 0 12px;font-size:14px">${esc(m.d)}</p><button class="btn w" data-done="main">${S.done.includes('main')?'Done ✓':'I did it'}</button></div>
+  ${poll.open&&S.vote===null?`<div class="card lil"><p class="eyebrow"><span class="pulse"></span>Live poll</p><b>${esc(QS[poll.qi].q)}</b><br><button class="btn w" style="margin-top:10px" data-poll>Answer now</button></div>`:''}
+  <div class="card"><div class="row" style="justify-content:space-between"><div><p class="eyebrow">Tonight</p><b>${S.met} people met · ${S.pts} points</b></div><button class="btn ghost" data-tab="mis">Secret tasks</button></div></div>
+  <div class="card"><p class="eyebrow">Programme</p>
+   <div class="person"><b style="width:3.2em">18:00</b><div>Doors and drinks</div></div>
+   <div class="person"><b style="width:3.2em">18:45</b><div>Talk: raising your first €500k</div></div>
+   <div class="person"><b style="width:3.2em">19:30</b><div>Speed-matching, run by the app</div></div></div>`;
+}
+function mis(){
+ const m=mission();
+ body.innerHTML=`
+  <h2 style="font-size:28px;margin-top:10px">Missions</h2>
+  <p class="small">Picked for a ${esc((S.stage||'').toLowerCase())} ${esc((S.role||'').toLowerCase())} in ${esc(S.sector)} who needs ${esc((S.need||'').toLowerCase())}.</p>
+  <div class="card or task ${S.done.includes('main')?'done':''}"><div class="ic" style="background:var(--cream)">!</div><div><h3>${esc(m.t)}</h3><p style="color:var(--wine)">${esc(m.d)}</p><button class="btn w" data-done="main">${S.done.includes('main')?'Done ✓':'I did it · +40'}</button></div></div>
+  <p class="eyebrow" style="margin-top:18px">Secret tasks · only you can see these</p>
+  ${SECRET.map((x,i)=>`<div class="card task ${S.done.includes('s'+i)?'done':''}"><div class="ic">${x.i}</div><div><h3>${esc(x.t)}</h3><p>${esc(x.d)}</p><div class="row"><button class="btn ghost" style="min-height:38px;padding:6px 14px" data-done="s${i}">${S.done.includes('s'+i)?'Done ✓':'Mark done'}</button><span class="pts">+${x.p}</span></div></div></div>`).join('')}`;
+}
+function avatar(p){return `<svg viewBox="0 0 100 100"><circle cx="50" cy="38" r="20" fill="#3d0d1d"/><path d="M14 96c4-22 18-32 36-32s32 10 36 32z" fill="#3d0d1d"/><circle cx="72" cy="22" r="9" fill="#eb6025"/></svg>`}
+function match(){
+ const p=PEOPLE[S.idx];
+ body.innerHTML=`
+  <div class="row" style="justify-content:space-between;margin-top:10px"><h2 style="font-size:28px">Match</h2><span class="small">${Math.max(PEOPLE.length-S.idx,0)} here tonight</span></div>
+  ${p?`<div class="deck"><div class="prof" id="prof"><div class="av" style="background:${p.c}">${avatar(p)}</div>
+   <span class="stamp y" id="sy">Connect</span><span class="stamp n" id="sn">Skip</span>
+   <h3>${esc(p.h)}</h3><div><span class="tag">${esc(p.r)}</span><span class="tag">${esc(p.s)}</span><span class="tag">${esc(p.st)}</span><span class="tag" style="background:#e8f1e4">Here tonight</span></div>
+   <p class="kv"><b>Looking for</b>${esc(p.look)}</p><p class="kv"><b>Can offer</b>${esc(p.off)}</p></div></div>
+   <div class="swb"><button aria-label="Skip" data-sw="0">${ICON.x}</button><button aria-label="Connect" data-sw="1">${ICON.y}</button></div>`
+  :`<div class="card lil" style="margin-top:20px"><h3 style="font-size:22px">You have seen everyone here tonight</h3><p class="small" style="color:var(--wine)">New people appear as they check in. After the event, matching continues in Alumni.</p><button class="btn w" data-reswipe>See them again</button></div>`}
+  <p class="eyebrow" style="margin-top:18px">Your matches</p>
+  <div class="card">${S.matches.length?S.matches.map(i=>{const m=PEOPLE[i];return `<div class="person"><div class="ava">${m.h[0]}</div><div style="flex:1"><b>${esc(m.h)}</b><p>${esc(m.r)} · ${esc(m.s)} · suggested spot: coffee bar</p></div><button class="btn ghost" style="min-height:38px;padding:6px 12px" data-chat="${i}">Say hi</button></div>`}).join(''):'<p class="small" style="margin:0">No matches yet. Swipe right on someone who can help.</p>'}</div>`;
+ const c=$('#prof');if(!c)return;
+ let x0=null,dx=0;
+ c.addEventListener('pointerdown',e=>{x0=e.clientX;c.classList.add('drag');c.setPointerCapture(e.pointerId)});
+ c.addEventListener('pointermove',e=>{if(x0===null)return;dx=e.clientX-x0;c.style.transform=`translateX(${dx}px) rotate(${dx/18}deg)`;$('#sy').style.opacity=Math.max(0,dx/100);$('#sn').style.opacity=Math.max(0,-dx/100)});
+ const up=()=>{if(x0===null)return;x0=null;c.classList.remove('drag');if(Math.abs(dx)>90)swipe(dx>0);else{c.style.transform='';$('#sy').style.opacity=0;$('#sn').style.opacity=0}dx=0};
+ c.addEventListener('pointerup',up);c.addEventListener('pointercancel',up);
+}
+function swipe(yes){
+ const c=$('#prof');const p=PEOPLE[S.idx];
+ if(c){c.style.transform=`translateX(${yes?420:-420}px) rotate(${yes?20:-20}deg)`;}
+ setTimeout(()=>{
+  if(yes&&p.likes){S.matches.push(S.idx);S.idx++;render();openSheet(`<p class="eyebrow">It is a match</p><h2 style="font-size:32px">You and ${esc(p.h)} want to meet</h2><p>You are both here. The app suggests the coffee bar at 19:10. You stay anonymous until you both choose to share names.</p><button class="btn full" data-closesheet>Great, I will be there</button>`)}
+  else{S.idx++;render();if(yes)toast('Request sent. We will tell you if they connect back.')}
+ },220);
+}
+function alu(){
+ const al=[['Brave Fox','Exited a games studio in 2023 · buddy for 3 founders','Ask for a buddy'],['Lilac Heron','Alumni 2019, now angel in climate','Say hi'],['Swift Lynx','Alumni 2022 · open to scouting fintech','Say hi']];
+ body.innerHTML=`
+  <h2 style="font-size:28px;margin-top:10px">Minc alumni</h2>
+  <p class="small">The community all year round, not only at events.</p>
+  <div class="card dark"><p class="eyebrow">Your role in the network</p><h3 style="font-size:22px">${S.scout?'You are a Minc scout':'Become a scout or a buddy'}</h3><p style="font-size:14px;color:var(--onwine)">${S.scout?'We will send you two new founders a month who match what you know.':'Flag promising founders to Minc, or give a first-time founder two hours a month.'}</p><button class="btn" data-scout>${S.scout?'Pause scouting':'Sign me up'}</button></div>
+  <div class="card"><p class="eyebrow">Alumni near your sector</p>${al.map(a=>`<div class="person"><div class="ava">${a[0][0]}</div><div style="flex:1"><b>${a[0]}</b><p>${a[1]}</p></div><button class="btn ghost" style="min-height:38px;padding:6px 12px" data-hi="${a[0]}">${a[2]}</button></div>`).join('')}</div>
+  <div class="card lil"><p class="eyebrow">Asks from the community</p><b>"Anyone sold to Nordic municipalities? 15 min call?"</b><p class="small" style="color:var(--wine);margin:4px 0 10px">Health founder, alumni 2024 · 3 replies</p><button class="btn w" data-hi="the founder">I can help</button></div>
+  <div class="card"><p class="eyebrow">Next Minc events</p><div class="person"><b style="width:4.2em">14 Jan</b><div>Customer Night: meet 20 corporate buyers</div></div><div class="person"><b style="width:4.2em">28 Jan</b><div>Alumni breakfast and scout briefing</div></div></div>`;
+}
+function me(){
+ body.innerHTML=`
+  <h2 style="font-size:28px;margin-top:10px">${S.shared?'Your profile':'You are anonymous'}</h2>
+  <div class="card ${S.shared?'or':'dark'}"><p class="eyebrow" style="${S.shared?'color:var(--wine)':''}">${S.shared?'Shared with Minc':'Anonymous handle'}</p><h3 style="font-size:26px">${S.shared?'Your name, from sign-in':esc(S.handle)}</h3><p style="font-size:14px;margin:6px 0 0">${esc(S.role)} · ${esc(S.stage)} · ${esc(S.sector)} · needs ${esc((S.need||'').toLowerCase())}</p></div>
+  <div class="card">
+   <label class="switch"><span><b>Share who I am with Minc</b><br><span class="small">Joins tonight's activity with your Minc profile so we can follow up with intros and programmes.</span></span><input type="checkbox" id="share" ${S.shared?'checked':''}></label>
+   <label class="switch"><span><b>Let my matches see my name</b><br><span class="small">Only people you matched with.</span></span><input type="checkbox" ${S.shared?'checked':''}></label>
+   <label class="switch"><span><b>Keep matching after the event</b><br><span class="small">Stay visible in Alumni for 30 days.</span></span><input type="checkbox" checked></label>
+  </div>
+  <div class="card lil"><p class="eyebrow">What Minc can see</p><p style="font-size:14px;margin:0">${S.shared?'Your answers, missions, matches and poll votes, linked to your name and company.':'Your answers, missions, matches and poll votes, linked only to your handle. Not your name, email or phone.'}</p></div>
+  <button class="btn ghost full" data-edit>Change my answers</button>`;
+}
+function openSheet(h){$('#sheet').innerHTML=h;$('#sheet').classList.add('on');$('#scrim').classList.add('on')}
+function closeSheet(){$('#sheet').classList.remove('on');$('#scrim').classList.remove('on')}
+function pollSheet(){
+ const q=QS[poll.qi],tot=poll.votes.reduce((a,b)=>a+b,0)||1;
+ openSheet(`<p class="eyebrow"><span class="pulse"></span>Live poll from the stage</p><h2 style="font-size:26px">${esc(q.q)}</h2>
+  ${q.o.map((o,i)=>`<button class="opt ${S.vote===i?'me':''}" data-vote="${i}"><i style="width:${S.vote!==null?poll.votes[i]/tot*100:0}%"></i><span>${esc(o)}</span><span>${S.vote!==null?Math.round(poll.votes[i]/tot*100)+'%':''}</span></button>`).join('')}
+  <p class="small">${S.vote!==null?'Thanks. Results are on the big screen.':'Your answer is anonymous.'}</p><button class="btn ghost full" data-closesheet>Close</button>`);
+}
+// host
+function hostQs(){$('#qs').innerHTML=QS.map((q,i)=>`<button data-q="${i}" class="${poll.qi===i?'on':''}">${esc(q.q)}</button>`).join('')}
+function big(){
+ const q=QS[poll.qi],tot=poll.votes.reduce((a,b)=>a+b,0);
+ $('#bigState').textContent=poll.open?'Poll is live on every phone':'Poll closed · last results';
+ $('#bigVotes').textContent=tot;
+ if(!poll.open&&!tot){$('#bigQ').textContent='Launch a poll to see it here';$('#bigBars').innerHTML='';}
+ else{$('#bigQ').textContent=q.q;$('#bigBars').innerHTML=q.o.map((o,i)=>{const pc=tot?Math.round(poll.votes[i]/tot*100):0;return `<div class="r"><div class="t"><i style="width:${pc}%"></i><span>${esc(o)}${S.vote===i?' · you':''}</span></div><b>${pc}%</b></div>`}).join('')}
+ $('#bigLive').innerHTML=`<div><b>${room.inv}</b><span>Investors</span></div><div><b>${room.fou}</b><span>Founders</span></div><div><b>${room.cor}</b><span>Corporates</span></div>`;
+ const b=[['Bright Puffin',7],['Brave Fox',6],['Lilac Heron',5],['Swift Lynx',4],[S.handle+' (you)',S.met]].sort((a,b)=>b[1]-a[1]);
+ $('#board').innerHTML=b.map((r,i)=>`<div class="lead ${r[0].endsWith('(you)')?'me':''}"><span>${i+1}</span><span>${esc(r[0])}</span><span>${r[1]}</span></div>`).join('');
+}
+// insights
+function bi(){
+ const k=[[room.inv+room.fou+room.cor+room.alu,'checked in','+18 vs last'],['64%','answered pre-event questions',''],[38+S.matches.length,'matches made','+12'],[S.shared?'39%':'38%','shared their identity','']];
+ $('#kpis').innerHTML=k.map(x=>`<div class="kpi"><b>${x[0]}</b><span>${x[1]}</span> <em>${x[2]}</em></div>`).join('');
+ const n=[['Capital',58],['Customers',31],['Co-founder',6],['Talent',5]];
+ $('#needs').innerHTML=n.map(x=>`<div class="r"><span>${x[0]}</span><div><i class="o" style="width:${x[1]}%"></i></div><b>${x[1]}%</b></div>`).join('');
+ const f=[['Registered',180],['Answered questions',116],['Checked in',room.inv+room.fou+room.cor+room.alu],['Matched someone',61],['Met in person',47],['Shared identity',30+(S.shared?1:0)]];
+ $('#funnel').innerHTML=f.map(x=>`<div class="r"><span>${x[0]}</span><div><i style="width:${Math.min(100,x[1]/180*100)}%"></i></div><b>${x[1]}</b></div>`).join('');
+}
+function bump(id){const e=$('#'+id);if(e){e.classList.remove('bump');void e.offsetWidth;e.classList.add('bump')}}
+// events
+document.addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+ if(d.k){S[d.k]=d.val;if(d.k==='role')S.need=null;save();return onboard()}
+ if(d.go){S.step=+d.go;save();if(S.step===2)toast(`Welcome, ${S.handle}. You are anonymous.`);return render()}
+ if(d.tab){S.tab=d.tab;return render()}
+ if(d.done){if(!S.done.includes(d.done)){S.done.push(d.done);const p=d.done==='main'?40:SECRET[+d.done.slice(1)].p;S.pts+=p;S.met++;toast(`+${p} points. You have met ${S.met} people tonight.`);big()}return render()}
+ if(d.sw)return swipe(d.sw==='1');
+ if(d.reswipe){S.idx=0;return render()}
+ if(d.closesheet!==undefined)return closeSheet();
+ if(d.poll!==undefined)return pollSheet();
+ if(d.vote){if(S.vote===null){S.vote=+d.vote;poll.votes[S.vote]++;}pollSheet();big();return render()}
+ if(d.chat){openSheet(`<p class="eyebrow">Chat</p><h2 style="font-size:24px">${esc(PEOPLE[+d.chat].h)}</h2><div class="card lil">Hey! See you at the coffee bar at 19:10?</div><p class="small">Messages stay in the app. Names are shown only if you both share them.</p><button class="btn full" data-closesheet>Send</button>`);return}
+ if(d.hi){toast(`Message sent to ${d.hi}.`);return}
+ if(d.scout!==undefined){S.scout=!S.scout;toast(S.scout?'You are now a Minc scout.':'Scouting paused.');return render()}
+ if(d.edit){S.step=1;return render()}
+ if(d.q){poll.qi=+d.q;hostQs();return}
+ if(d.v){document.querySelectorAll('.views button').forEach(x=>x.setAttribute('aria-pressed',x===b));['host','bi','about'].forEach(v=>$('#p-'+v).hidden=v!==d.v);if(d.v==='bi')bi();return}
+});
+document.addEventListener('change',e=>{if(e.target.id==='share'){S.shared=e.target.checked;toast(S.shared?'Thanks. Minc can now follow up with intros.':'You are anonymous again.');render();bi()}});
+$('#scrim').addEventListener('click',closeSheet);
+$('#launch').addEventListener('click',()=>{poll.open=true;poll.votes=[0,0,0,0];S.vote=null;big();if(S.step>=2){pollSheet();render()}else toast('Join on the phone first to answer the poll.')});
+$('#close').addEventListener('click',()=>{poll.open=false;big();if(S.step>=2)render()});
+$('#reset').addEventListener('click',()=>{S=fresh();poll={qi:0,open:false,votes:[0,0,0,0]};save();closeSheet();hostQs();big();render()});
+// live ticks
+setInterval(()=>{
+ const r=Math.random();
+ if(room.fou+room.inv+room.cor<150){if(r<.5){room.fou++;bump('cF')}else if(r<.72){room.inv++;bump('cI')}else if(r<.85){room.cor++;bump('cC')}else room.alu++;
+  ['cI','cF','cC','cA'].forEach((id,i)=>{const el=$('#'+id);if(el)el.textContent=[room.inv,room.fou,room.cor,room.alu][i]});}
+ if(poll.open){const q=QS[poll.qi];const w=[.5,.3,.15,.05];for(let i=0;i<3;i++){let x=Math.random(),acc=0;for(let j=0;j<q.o.length;j++){acc+=w[j];if(x<acc||j===q.o.length-1){poll.votes[j]++;break}}}if($('#sheet').classList.contains('on')&&$('#sheet').querySelector('[data-vote]'))pollSheet();}
+ big();
+},2200);
+setInterval(()=>{const d=new Date();$('#clock').textContent=String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')},10000);
+hostQs();big();bi();render();
+}
+</script>
 </body>
 </html>
